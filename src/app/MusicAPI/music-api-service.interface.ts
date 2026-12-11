@@ -7,5 +7,5 @@ import { Observable, of } from 'rxjs';
 export interface IMusicAPIService {
     GetArtistsByDecade(decadeID: number) : Observable<Artist[]>;
     GetSongsByArtistAndDecade(artistID: number, decadeID: number) : Observable<Song[]>;
-    InsertSongSuggestion(songSuggestion : SongSuggestion ) : void;
+    InsertSongSuggestion(songSuggestion : SongSuggestion ) : Observable<any>;
 }

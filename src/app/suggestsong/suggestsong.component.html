@@ -13,6 +13,7 @@
             <div class="col-lg-3 tuneSelectionPad">
               <label for="suggestedDecadeSelect" class="tuneSelectionLabelPad">Decade:</label>
               <select name="suggestedDecadeSelect" id="suggestedDecadeSelectInput" [(ngModel)]="suggestedDecadeSelect" class="tuneSelectionOptions">
+                <option value="" disabled selected>Select a decade...</option>
                 <option value="2">1980s</option>
                 <option value="3">1990s</option>
                 <option value="4">2000s</option>
@@ -22,6 +23,10 @@
             <div class="col-lg-3 tuneSelectionPad">
               <button type="button" id="suggestVideoButton" class="btn btn-primary commonButton" (click)='InsertSongSuggestion()'>Submit</button>
             </div>        
+        </div>
+        <div class="row">
+          <label *ngIf="successLabelVisible" for="suggestedSongSubmissionSuccess" class="suggestSongSubmissionResponse">{{ successMessage }}</label>
+          <label *ngIf="failureLabelVisible" for="suggestedSongSubmissionFailure" class="suggestSongSubmissionResponse">{{ failureMessage }}</label>
         </div>   
     </div>
 </div>

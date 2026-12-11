@@ -47,8 +47,5 @@ export class DmheaderComponent implements OnInit, AfterViewInit  {
     this.decadeLinkClicked.emit(decadeValue);
     
     
-  } 
-
-  
-
+  }
 }

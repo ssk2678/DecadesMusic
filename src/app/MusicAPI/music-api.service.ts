@@ -4,6 +4,7 @@ import { Injectable } from '@angular/core';
 import { IMusicAPIService } from './music-api-service.interface';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
+import { map } from 'rxjs/operators';
 import * as DecadesMusicConstants from "../decadesMusic.Constants";
 import { SongSuggestion } from 'src/models/songsuggestion.model';
 
@@ -24,23 +25,28 @@ export class MusicAPIService implements IMusicAPIService{
 
   GetArtistsByDecade(decadeID: number) : Observable<Artist[]> {
     const artistByDecadeURL = `${this.musicAPIURL}/GetArtistsByDecade/${decadeID}`;
-    return this.http.get<Artist[]>(artistByDecadeURL);//.pipe(
+    return this.http.get<Artist[]>(artistByDecadeURL).pipe(
+      map(artists => [...artists].sort((a, b) => (a.artistName || '').localeCompare(b.artistName || '')))
+    );
      
     
   }
 
   GetSongsByArtistAndDecade(artistID: number, decadeID: number) : Observable<Song[]> {
     const songsByArtistURL = `${this.musicAPIURL}/GetSongsByArtistAndDecade/${artistID}?decadeId=${decadeID}`;
-    return this.http.get<Song[]>(songsByArtistURL);//.pipe
+    return this.http.get<Song[]>(songsByArtistURL).pipe(
+      map(songs => [...songs].sort((a, b) => (a.songName || '').localeCompare(b.songName || '')))
+    );
    
   }
 
-  InsertSongSuggestion(songSuggestion: SongSuggestion): void {
+  InsertSongSuggestion(songSuggestion: SongSuggestion): Observable<any> {
     const insertSongSuggestionURL = `${this.musicAPIURL}/AddSuggestedSong`;
     const httpOptions = {
       headers: new HttpHeaders({'Content-Type': 'application/json'})
-    }
-    this.http.post(insertSongSuggestionURL, JSON.stringify(songSuggestion), httpOptions).subscribe(data => console.log("Succeeded, result = " + data), (err)=> console.error("Failed! " + err));
+    };
+
+    return this.http.post(insertSongSuggestionURL, JSON.stringify(songSuggestion), httpOptions);
   }
 
   /**
