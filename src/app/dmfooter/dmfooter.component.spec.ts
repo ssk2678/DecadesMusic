@@ -1,11 +1,11 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { DmfooterComponent } from './dmfooter.component';
 
 describe('DmfooterComponent', () => {
   let component: DmfooterComponent;
   let fixture: ComponentFixture<DmfooterComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ DmfooterComponent ]
     })
