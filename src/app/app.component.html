@@ -3,11 +3,11 @@
     </navigation>
 </div>
      
-<dmheader (decadeLinkClicked)="DecadeLinkHandler($event)" [artistsObservable]=artistsObservable>   
+<dmheader (decadeLinkClicked)="DecadeLinkHandler($event)" [loadingVisible]="musicLoadingIconVisible">   
 </dmheader>
 
 <div class="mainBody">
-    <tune-selection *ngIf="visible" [decadeValue]="DecadeId" (msgToVideoResults)="FwdVideosFromTuneSelectionToVideoResults($event)" (msgToHeaderArtistLoadCompletion)="FwdArtistsObservableFromTuneSelectionToHeader($event)"></tune-selection>
+    <tune-selection *ngIf="visible" [decadeValue]="DecadeId" (msgToVideoResults)="FwdVideosFromTuneSelectionToVideoResults($event)" (msgToHeaderArtistLoadCompletion)="onArtistsLoadingChange($event)"></tune-selection>
     <video-results *ngIf="visible" [videosFromTuneSelectionToVideoResults]=videosFromTuneSelectionToVideoResults></video-results>
     <about *ngIf="aboutVisible"></about>
     <suggestsong *ngIf="suggestASongVisible"></suggestsong>

@@ -1,5 +1,5 @@
 
-import { Component, OnInit, Input, Output, EventEmitter, SimpleChanges, ViewChild,ViewContainerRef,ComponentFactoryResolver,ComponentRef,ComponentFactory  } from '@angular/core';
+import { Component, SimpleChanges} from '@angular/core';
 import { Router } from '@angular/router';
 import { YoutubeVideo } from 'src/models/youTubeVideo.model';
 import { Observable } from 'rxjs';
@@ -14,19 +14,17 @@ import { Artist } from '../models/artist.model';
 export class AppComponent {
   title = 'DecadesMusic';  
   
-  DecadeId: string;
-  router: Router;
+  DecadeId: string;  
   videosFromTuneSelectionToVideoResults : YoutubeVideo;
   visible: boolean = true;
   aboutVisible: boolean = false;
   suggestASongVisible: boolean = false;
-  musicLoadingIconVisible: boolean;
-  artistsObservable: Observable<Artist[]>;
-  
+  musicLoadingIconVisible = false;
+   
 
-  constructor(private r: Router)
+  constructor(private router: Router)
   {
-    this.router = r;
+    
   }
 
   ngOnInit() {
@@ -34,42 +32,35 @@ export class AppComponent {
    
   }
 
-  ngOnChanges(changes: SimpleChanges){
-   
-  }
-
-  FwdVideosFromTuneSelectionToVideoResults($event) {
+  FwdVideosFromTuneSelectionToVideoResults($event: YoutubeVideo) {
     this.videosFromTuneSelectionToVideoResults = $event;
     
   } 
 
-  FwdArtistsObservableFromTuneSelectionToHeader($event){
-    this.artistsObservable = $event;
-    
+  onArtistsLoadingChange(isLoading: boolean){
+    this.musicLoadingIconVisible = isLoading;
   }
-
+  
 
   DecadeLinkHandler(decadeId: string)
   {    
-    this.DecadeId = decadeId;        
+    this.DecadeId = decadeId;
+    this.visible = true;
+    this.aboutVisible = false;
+    this.suggestASongVisible = false;
+    this.musicLoadingIconVisible = true;
   } 
  
 
 
   public btnAboutClick(msg: string){
         
-    this.router.navigateByUrl(msg).then(e => {
-      if (e) {        
-        if (msg != "suggestsong"){
-          console.log("Navigation is successful!");
-          this.visible = false;
-          this.suggestASongVisible = false;
-          this.aboutVisible = true;
-         
-        }        
-      } 
-      else {
-        console.log("Navigation has failed!");
+    this.router.navigateByUrl(msg).then((e) => {
+      if (e && msg !== 'suggestsong') {
+        this.visible = false;
+        this.suggestASongVisible = false;
+        this.aboutVisible = true;
+        this.musicLoadingIconVisible = false;
       }
     });
 
@@ -77,33 +68,23 @@ export class AppComponent {
 
   public btnSuggestASongClick(msg: string){
       
-    this.router.navigateByUrl(msg).then(e => {
-      if (e) {
-        if (msg != "about"){
-        console.log("Navigation is successful!");
+     this.router.navigateByUrl(msg).then((e) => {
+      if (e && msg !== 'about') {
         this.visible = false;
         this.suggestASongVisible = true;
         this.aboutVisible = false;
-        }
-       }       
-      else {
-        console.log("Navigation has failed!");
+        this.musicLoadingIconVisible = false;
       }
     });
   }
 
-  
-
   public btnGetSongVideosClick(){
     
-    this.router.navigateByUrl('/').then(e => {
-      if (e) {        
-        console.log("Navigation is successful!");
-        this.visible = true;       
-        this.router.navigateByUrl('');        
-      } 
-      else {
-        console.log("Navigation has failed!");
+    this.router.navigateByUrl('/').then((e) => {
+      if (e) {
+        this.visible = true;
+        this.aboutVisible = false;
+        this.suggestASongVisible = false;
       }
     });
   }

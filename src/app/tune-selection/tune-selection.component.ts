@@ -1,10 +1,11 @@
 import { MusicAPIService } from './../MusicAPI/music-api.service';
 import { YouTubeSearchAPIService } from './../YouTubeSearchAPI/you-tube-search-api.service'
-import { Component, OnInit, Input, Output, EventEmitter, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, SimpleChanges } from '@angular/core';
 import { Artist } from './../../models/artist.model';
 import { Song } from './../../models/song.model';
 import { YoutubeVideo} from '../../models/youTubeVideo.model';
-import { Observable, of } from 'rxjs';
+import { finalize } from 'rxjs/operators';
+
 
 @Component({
   selector: 'tune-selection',
@@ -17,9 +18,9 @@ export class TuneSelectionComponent implements OnInit {
   public Artists: Artist[];
   public Songs: Song[];
   public Videos: YoutubeVideo;
+
   @Input() decadeValue = "";
-  @Output() msgToVideoResults = new EventEmitter<any>();
-  artistsObservable: Observable<Artist[]>;
+  @Output() msgToVideoResults = new EventEmitter<any>();  
   @Output() msgToHeaderArtistLoadCompletion = new EventEmitter<any>();
 
   selectedArtist;
@@ -36,53 +37,56 @@ export class TuneSelectionComponent implements OnInit {
 
   ngOnChanges(changes: SimpleChanges){
     
-      const chng = changes['decadeValue'];
-      const cur = chng.currentValue;
+      const chng = changes['decadeValue'];      
     
-      if (cur != undefined)
-      {
-        this.GetArtistsByDecade(+cur);       
-      }
+      if (chng && chng.currentValue !== undefined && chng.currentValue !== '') {
+        this.GetArtistsByDecade(+chng.currentValue);
+    }
       
     
   }
 
   GetArtistsByDecade(decadeId: number) {     
        
-
-    this.artistsObservable = this.musicAPIService.GetArtistsByDecade(decadeId);
-    
-    const someValue = this.artistsObservable.subscribe(res => {this.Artists = res;});
-    this.ArtistLoadCompletionMessageToHeaderComponent();
+    this.musicAPIService
+      .GetArtistsByDecade(decadeId)
+      .pipe(finalize(() => this.msgToHeaderArtistLoadCompletion.emit(false)))
+      .subscribe({
+        next: (res) => (this.Artists = res),
+        error: (err) => (this.errorMessage = err)
+      });
         
   }
 
   GetSongsByArtistAndDecade()  {
     
-    this.musicAPIService.GetSongsByArtistAndDecade(this.selectedArtist.artistID, +this.decadeValue).subscribe(res => this.Songs = res, error => this.errorMessage = <any>error);
+    this.musicAPIService
+      .GetSongsByArtistAndDecade(this.selectedArtist.artistID, +this.decadeValue)
+      .subscribe({
+        next: (res) => (this.Songs = res),
+        error: (err) => (this.errorMessage = <any>err)
+      });
     
   }
 
   SearchYoutubeVideos(){
-    this.youTubeAPIService.GetYoutubeVideos(this.selectedArtist.artistName + " " + this.selectedSong.songName, +this.selectedResultQuantity)
-                          .subscribe(res => { 
-                                              this.Videos = res;
-                                              this.MessageToVideoResultsComponent();
-                                            }, 
-                                     error => this.errorMessage = <any>error);
-                                     
-    
-
+    this.youTubeAPIService
+      .GetYoutubeVideos(
+        this.selectedArtist.artistName + ' ' + this.selectedSong.songName,
+        +this.selectedResultQuantity
+      )
+      .subscribe({
+        next: (res) => {
+          this.Videos = res;
+          this.MessageToVideoResultsComponent();
+        },
+        error: (err) => (this.errorMessage = <any>err)
+      });                                   
   }
 
   MessageToVideoResultsComponent()
   {
     this.msgToVideoResults.emit(this.Videos) 
-  }
-
-  ArtistLoadCompletionMessageToHeaderComponent()
-  {
-    this.msgToHeaderArtistLoadCompletion.emit(this.artistsObservable);
-  }
+  } 
 
 }
