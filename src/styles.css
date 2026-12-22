@@ -41,32 +41,78 @@ html, body { height: 100%;   }
     
 }
 
-/* Navigation Links */
-.infoLink{
+/* Navigation Container */
+.infoLink {
     background-color: #000000;
-    color:#fa8072;
-    font-size: 17.5px;
+    color: #fa8072;
+    font-size: 16.5px;
     font-family: Georgia, 'Times New Roman', Times, serif;
-    height: 5%;
-    float:right;
-    padding-top: 2%;
-    padding-right: 2%;    
+    float: right;
+    padding-top: 22px;   /* Pushed slightly down */
+    padding-right: 4%;   /* Pushed slightly left */
 }
 
-.infoLink a{
-    color:#fa8072;
+/* Remove Bullets & Default List Spacing */
+.infoLink ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 9px;
 }
 
-.infoLink a:hover, a:active {
-    
+/* Individual Oval Pin */
+.infoLink li {
+    border: 1px solid #fa8072;
+    border-radius: 999px;
+    padding: 5px 14px 5px 16px;
+    background-color: #000000;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Subtle Salmon Fill & Nudge on Hover */
+.infoLink li:hover {
+    background-color: rgba(250, 128, 114, 0.16);
+    border-color: #fc9e93;
+    transform: translateX(-3px);
+}
+
+/* Link Layout with Pin-Dot Accent */
+.infoLink a {
+    color: #fa8072;
     text-decoration: none;
-    color: #fc9e93;    
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }
 
+.infoLink a::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background-color: #fa8072;
+    border-radius: 50%;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.infoLink a:hover,
+.infoLink a:active {
+    text-decoration: none;
+    color: #fc9e93;
+}
+
+.infoLink a:hover::after {
+    background-color: #fc9e93;
+    transform: scale(1.25);
+}
 
 .navigationPos {
-    margin-right: 5%;
+    margin-right: 6%; /* Extra left shift for the whole group */
 }
+
+
 
 /* Footer */
 .footer{

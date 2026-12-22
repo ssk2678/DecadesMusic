@@ -5,9 +5,20 @@
             <div class="col-lg-3">                
                     <img [src]="decadesMusicLOGO" class="" alt="DecadesMusic">                                   
             </div>            
-            <div class="col-lg-6 decadeLink" >
-              <div  class="loadingIconDiv" > 
-                <img *ngIf="loadingVisible" [src]="decadesMusicLoadingIcon" class="loadingIcon" >
+            <div class="col-lg-6 decadeLink">
+              <div class="loadingIconDiv" style="width: 100%; margin: 0 auto; padding-left: 0; text-align: center;"> 
+                <span  *ngIf="!loadingVisible" 
+                      style="display: inline-block;
+                             background: linear-gradient(90deg, #ff6e40 0%, #e040fb 55%, #7c4dff 100%);
+                             -webkit-background-clip: text;
+                             -webkit-text-fill-color: transparent;
+                             font-size: 1.15rem;
+                             font-weight: 600;
+                             letter-spacing: 0.5px;
+                             white-space: nowrap;">
+                  Start by selecting a decade:
+                </span>
+                <img *ngIf="loadingVisible" [src]="decadesMusicLoadingIcon" class="loadingIcon">
               </div>
               <div>
                 <ul class="nav nav-pills">
